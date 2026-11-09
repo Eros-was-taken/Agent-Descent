@@ -1,0 +1,21 @@
+{
+  "iteration": 3,
+  "temperature": null,
+  "fidelity_before_projection": 2.9039829907591614,
+  "fidelity_after_projection": 0.0,
+  "edits": [],
+  "reason": "The white mask region (top-left square) shows no visible difference between Image 1 and Image 2. The data-fidelity step ensures that observed regions match the observation, and the mask indicates only the top-left square is unknown. Since there are no justified edits within the unknown mask regions, no edits are required.",
+  "proposed_delta_linf": 0.0,
+  "applied_delta_linf": 0.0,
+  "relative_fidelity_change": 2.2760964823484905e-05,
+  "applied_correction_linf": 0.0,
+  "unknown_image_change_rms": 0.0002552961204106737,
+  "fidelity_converged": true,
+  "correction_near_zero": true,
+  "image_stable": true,
+  "all_converged": true,
+  "consecutive_converged_iterations": 2,
+  "stop": true,
+  "psnr_full": 13.515698486835552,
+  "psnr_unknown": 3.705268128617143
+}

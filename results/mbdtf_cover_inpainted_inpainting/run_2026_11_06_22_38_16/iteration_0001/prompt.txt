@@ -1,0 +1,19 @@
+You are the correction step of an image-inpainting problem.
+Image 1 is the RGB observation. Image 2 is the CURRENT iterate after a masked data-fidelity
+step and DnCNN denoising. Image 3 is the mask: WHITE pixels are missing and must be filled;
+BLACK pixels are observed and must remain unchanged. All images are 512x512 pixels.
+Reconstruct the missing image content in the white region. Use the visible borders and the
+rest of the image to continue shapes, edges, colors, gradients, texture, repeated patterns,
+lighting, and composition into the gap. Make a plausible, coherent visual reconstruction;
+exact agreement with an unavailable reference is not required. The masked region should be
+visibly different from its current blank or corrupted appearance.
+Return one or more localized rectangular edits that together make a meaningful correction
+across the missing region. Use varied edits where needed to reproduce texture and detail;
+do not leave the region unchanged or replace it with a single flat color unless the context
+clearly calls for one. Every edit must overlap white mask pixels. For each edit return:
+- "bbox_2d": [x1, y1, x2, y2] in relative coordinates 0-1000
+- "delta": [R, G, B] signed increments in 8-bit levels, each between -255 and 255
+Do not edit black/observed pixels. An empty edits list is invalid: make your best plausible
+inpainting correction based on the visible image context.
+Recent iteration history, oldest first: []
+Answer only as JSON with keys "edits" and "explanation".

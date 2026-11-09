@@ -1,0 +1,43 @@
+{
+  "iteration": 1,
+  "temperature": 0.7,
+  "fidelity_before_projection": 0.0,
+  "fidelity_after_projection": 0.0,
+  "edits": [
+    {
+      "bbox_2d": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "delta": [
+        -50,
+        0,
+        0
+      ]
+    }
+  ],
+  "reason": "The top-left white square in the draft exhibits a subtle red tint due to background bleed from the red background. This edit corrects the red component to restore the pure white intended in the editable region, ensuring visual consistency with the original observation where the white square is a clean, uncolored area.",
+  "proposed_delta_linf": 0.19607843458652496,
+  "applied_delta_linf": 0.19607841968536377,
+  "relative_fidelity_change": null,
+  "applied_correction_linf": 0.19607841968536377,
+  "unknown_image_change_rms": null,
+  "fidelity_converged": false,
+  "correction_near_zero": false,
+  "image_stable": false,
+  "all_converged": false,
+  "consecutive_converged_iterations": 0,
+  "stop": false,
+  "corrector_seconds": 2971.961908700003,
+  "iteration_seconds": 2972.2005694999825,
+  "edit_count": 1,
+  "changed_unknown_pixel_fraction": 0.03600642711072159,
+  "psnr_full": 13.515628327135367,
+  "psnr_unknown": 3.705197968916959,
+  "mae_full": 0.061004273752426265,
+  "mae_unknown": 0.5839871581418358,
+  "rmse_full": 0.21096897052880778,
+  "rmse_unknown": 0.6527398112472605
+}

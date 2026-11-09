@@ -280,6 +280,7 @@ is fixed by the bundled weights; there is no runtime noise-level option.
 | `--image-tol` | Nonnegative number | `1/255` (`~0.003922`) | Inpainting unknown-region RMS image-change tolerance; unused for deblurring. |
 | `--patience` | Positive integer | `2` | Consecutive inpainting iterations required to meet all stopping tolerances; unused for deblurring. |
 | `--model` | Ollama model tag | `qwen3-vl:8b` | Local model name, e.g. another installed Qwen3-VL size. |
+| `--num-ctx` | Positive integer | `8192` | Ollama context window size in tokens; lowering it can reduce GPU memory use. |
 | `--dynamic-temperature` | Boolean flag | Disabled | Apply a high-to-low sampling temperature schedule to Qwen corrections through Ollama. |
 | `--temperature-range` | Two numbers in `[0,1]` | `0.9 0.2` | High and low values; high must be at least low. Used only with `--dynamic-temperature`. |
 | `--device` | PyTorch device string | Auto | Defaults to `cuda:0` if available, otherwise `cpu`; can be set explicitly. |
@@ -288,10 +289,9 @@ is fixed by the bundled weights; there is no runtime noise-level option.
 | `--blur-sigma` | Positive number of pixels | `2.5` | Gaussian PSF standard deviation used when no explicit PSF is supplied. |
 | `--padding` | `circular`, `reflect`, `replicate` | `circular` | Boundary convention for the deblurring operator. |
 
-Qwen's internal defaults (not separate CLI options) are Ollama endpoint
-`http://localhost:11434/api/chat`, context size `16384`, and a 1-second
-increasing retry delay. The default model must be downloaded and the Ollama
-service must be available.
+Qwen uses the Ollama endpoint `http://localhost:11434/api/chat` and a
+1-second increasing retry delay. The default model must be downloaded and the
+Ollama service must be available.
 
 ### Parameters for `pgd_codex.py`
 

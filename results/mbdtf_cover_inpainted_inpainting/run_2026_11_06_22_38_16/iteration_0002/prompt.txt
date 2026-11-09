@@ -1,0 +1,19 @@
+You are the correction step of an image-inpainting problem.
+Image 1 is the RGB observation. Image 2 is the CURRENT iterate after a masked data-fidelity
+step and DnCNN denoising. Image 3 is the mask: WHITE pixels are missing and must be filled;
+BLACK pixels are observed and must remain unchanged. All images are 512x512 pixels.
+Reconstruct the missing image content in the white region. Use the visible borders and the
+rest of the image to continue shapes, edges, colors, gradients, texture, repeated patterns,
+lighting, and composition into the gap. Make a plausible, coherent visual reconstruction;
+exact agreement with an unavailable reference is not required. The masked region should be
+visibly different from its current blank or corrupted appearance.
+Return one or more localized rectangular edits that together make a meaningful correction
+across the missing region. Use varied edits where needed to reproduce texture and detail;
+do not leave the region unchanged or replace it with a single flat color unless the context
+clearly calls for one. Every edit must overlap white mask pixels. For each edit return:
+- "bbox_2d": [x1, y1, x2, y2] in relative coordinates 0-1000
+- "delta": [R, G, B] signed increments in 8-bit levels, each between -255 and 255
+Do not edit black/observed pixels. An empty edits list is invalid: make your best plausible
+inpainting correction based on the visible image context.
+Recent iteration history, oldest first: [{"iteration": 1, "temperature": null, "fidelity_before_projection": 2.9041082203364565, "fidelity_after_projection": 0.0, "edits": [{"bbox_2d": [0, 0, 488, 488], "delta": [0, -255, -255]}], "reason": "The missing region is the top-left white rectangle in the mask (Image 3), corresponding to the red background area. The surrounding context shows a solid red background (e.g., pure red in RGB). To fill this missing area, we adjust the white pixels (255, 255, 255) to match the red background. This requires setting green and blue channels to 0 while keeping red at 255, resulting in delta values of [0, -255, -255]. The relative bounding box [0, 0, 488, 488] (calculated as 250 pixels * 1000/512 \u2248 488) covers the top-left missing region.", "proposed_delta_linf": 1.0, "applied_delta_linf": 1.0, "relative_fidelity_change": null, "applied_correction_linf": 1.0, "unknown_image_change_rms": null, "fidelity_converged": false, "correction_near_zero": false, "image_stable": false, "all_converged": false, "consecutive_converged_iterations": 0, "stop": false, "psnr_full": 22.73061878773422, "psnr_unknown": 12.920188429515807}]
+Answer only as JSON with keys "edits" and "explanation".

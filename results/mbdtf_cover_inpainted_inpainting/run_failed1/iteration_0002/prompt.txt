@@ -1,0 +1,11 @@
+You are the correction step of an image-inpainting problem.
+Image 1 is the RGB observation. Image 2 is the CURRENT iterate after a masked data-fidelity
+step and DnCNN denoising. Image 3 is the mask: WHITE pixels are unknown and may be edited;
+BLACK pixels are observed and must remain unchanged. All images are 512x512 pixels.
+Choose a few small rectangular edits only inside white mask regions. For each edit return:
+- "bbox_2d": [x1, y1, x2, y2] in relative coordinates 0-1000
+- "delta": [R, G, B] signed increments in 8-bit levels, each between -2 and 2
+The host restricts edits to the unknown mask and bounds their total magnitude. Do not invent
+details. If no edit is justified, return an empty edits list.
+Recent iteration history, oldest first: [{"iteration": 1, "temperature": null, "fidelity_before_projection": 2.9041082203364565, "fidelity_after_projection": 0.0, "edits": [], "reason": "The white mask region (top-left square) shows no visible difference between Image 1 and Image 2. Since the data-fidelity step ensures observed regions match the observation, and the mask indicates only the top-left square is unknown, there are no justified edits within the unknown mask regions.", "proposed_delta_linf": 0.0, "applied_delta_linf": 0.0, "relative_fidelity_change": null, "applied_correction_linf": 0.0, "unknown_image_change_rms": null, "fidelity_converged": false, "correction_near_zero": true, "image_stable": false, "all_converged": false, "consecutive_converged_iterations": 0, "stop": false, "psnr_full": 13.51307258181729, "psnr_unknown": 3.7026422235988816}]
+Answer only as JSON with keys "edits" and "explanation".

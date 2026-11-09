@@ -1,0 +1,20 @@
+{
+  "task": "masked inpainting",
+  "mask": "white/1 = unknown; black/0 = observed; grayscale threshold = 128",
+  "fidelity": "0.5 * sum((known_mask * (x - observation))**2)",
+  "fidelity_for_stopping": "DnCNN candidate before exact known-pixel projection",
+  "corrector": "qwen3-vl:8b",
+  "dynamic_temperature": false,
+  "temperature_range": [
+    0.9,
+    0.2
+  ],
+  "weights_file": "dncnn_sigma2_lipschitz_color.pth",
+  "weights_sha256": "807b47af4b851f3142c2d4a1a11aef3355ae7e191b0173e4f701790fcf2264b6",
+  "stop": {
+    "fidelity_relative_tolerance": 0.0001,
+    "applied_correction_tolerance": 0.00392156862745098,
+    "unknown_image_rms_tolerance": 0.00392156862745098,
+    "patience": 2
+  }
+}

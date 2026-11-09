@@ -1,0 +1,4 @@
+{
+  "edits": [],
+  "explanation": "The white mask region (top-left square) shows no visible difference between Image 1 and Image 2. Since the data-fidelity step ensures observed regions match the observation, and the mask indicates only the top-left square is unknown, there are no justified edits within the unknown mask regions."
+}

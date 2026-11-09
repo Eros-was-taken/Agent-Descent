@@ -1,0 +1,9 @@
+{
+  "edits": [
+    {
+      "bbox_2d": [0, 392, 500, 500],
+      "delta": [0, -255, -255]
+    }
+  ],
+  "explanation": "The white region (top-left) in Image 2 needs a gradient to blend with the red background. By reducing green and blue channels in the bottom portion of the white mask, a subtle gradient from white to red is created, improving visual coherence and matching the observed red background."
+}
