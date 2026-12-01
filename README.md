@@ -53,7 +53,8 @@ per completed iteration. Deblurring saves `comparison.png` with the blurred
 input and each completed post-Qwen result. Ollama corrections retry three
 times by default; if all attempts fail, the run stops rather than silently
 substituting an uncorrected iteration. Set `--timeout` and `--retries` to
-adjust those limits. Inpainting retains its convergence-based early stopping.
+adjust those limits. Inpainting runs the requested iteration count by default;
+use `--early-stop` to opt into convergence-based early stopping.
 
 Download the vision model if needed and run the included deblurring example:
 
@@ -86,6 +87,46 @@ Override it with `--blur-sigma`, `--kernel-size`, `--padding`, or a known 2D
 PSF in `.npy` format using `--kernel`. Ollama must be running at
 `http://localhost:11434`; use `--device cuda:0` when a compatible GPU is
 available.
+
+### Linux GPU troubleshooting
+
+The Conda environment supplies Python dependencies; it does not install or
+start the Ollama server. `pgd_qwen.py` sends HTTP requests to that separate
+server. Qwen's 8B vision model can use substantial GPU memory, especially with
+large context windows. System RAM capacity (for example 48 GB) does not
+establish how much GPU memory is available. The project defaults to an 8K
+context; lower it for a resource test with `--num-ctx 4096`.
+
+The `--device` option controls only PyTorch/DnCNN. Ollama selects its own
+compute device. To isolate the GPU path without sudo, run Ollama with CUDA
+hidden in one terminal:
+
+```bash
+CUDA_VISIBLE_DEVICES=-1 ollama serve
+```
+
+In another terminal, run one small inpainting iteration:
+
+```bash
+conda run -n YOUR_ENV python pgd_qwen.py observation.png --mask mask.png \
+  --no-denoiser --device cpu --num-ctx 4096 --iterations 1
+```
+
+Check `nvidia-smi` for the exact TITAN model, VRAM, temperature, and driver;
+`ollama ps` shows whether Ollama placed the model on CPU or GPU. If the PC
+reboots again, record the previous boot's kernel/service logs, if readable:
+
+```bash
+journalctl -k -b -1 | grep -Ei 'NVRM|Xid|oom|out of memory|thermal|panic|watchdog'
+journalctl -b -1 -p err..alert
+```
+
+A restart is not the normal outcome of Python or a CUDA out-of-memory
+exception. Without those logs, the exact cause cannot be established. A reboot
+limited to GPU inference points toward the GPU/driver/power/thermal path; a
+successful CPU-only test would help distinguish that from the Python loop.
+Ollama's current [GPU support requirements](https://docs.ollama.com/gpu)
+depend on the exact TITAN generation and NVIDIA driver version.
 
 Offline recurrence tests cover both runners. The real image/model restoration
 must still be run. Python, NumPy, Pillow, PyTorch, DeepInv, Ollama, and the Qwen
@@ -125,7 +166,7 @@ python pgd_codex.py --iterations 10 --model gpt-5.6-sol --reasoning-effort mediu
 ```
 
 Omitted options inherit your Codex configuration. The selected model must be
-available to your account, accept images, and support the requested effort.
+available to your account, accept images, and support the requested effort
 The script forwards effort as `--config model_reasoning_effort="medium"`, using
 the documented [CLI configuration overrides](https://learn.chatgpt.com/docs/config-file/config-advanced#one-off-overrides-from-the-cli).
 
@@ -218,20 +259,41 @@ Provide an RGB observation and a co-sized grayscale mask. White mask pixels
 (intensity >= 128) are unknown and may be inpainted; black pixels are observed
 and are restored exactly from the input after denoising and Qwen correction.
 Ground truth is optional and used only for evaluation, never passed to Qwen.
+For inpainting, Qwen is asked to reconstruct the masked content using surrounding
+edges, colors, and textures, and may propose full-range RGB corrections inside
+the mask. Empty or ineffective corrections are rejected rather than silently
+counted as successful inpainting. Deblurring retains its conservative correction
+limit; `--max-delta` overrides the task-specific default for either task. Use
+`--dynamic-temperature --temperature-range 0.9 0.2` for a high-to-low schedule,
+or `--temperature 0.7` for a fixed temperature. `--no-denoiser` disables DnCNN
+for inpainting without changing the observation, mask, or Qwen correction path.
 
 ```powershell
 python pgd_qwen.py observation.png --mask mask.png --output results --iterations 20 --gt reference.png
 ```
 
-Early stopping requires all three checks to pass for two consecutive
-iterations: relative change in the pre-projection masked fidelity, a near-zero
-applied Qwen correction, and stable unknown-region image RMS change. Defaults
-are `--fidelity-tol 0.0001`, `--correction-tol 0.00392`, and `--image-tol
-0.00392`; adjust them for the image and restoration behavior. `--patience`
-changes the required consecutive count, while `--iterations` remains a hard
-maximum. Each run records per-iteration signals and the final stop reason.
+By default the inpainting runner performs all requested iterations so Qwen can
+refine the editable white region repeatedly, including pixels changed in prior
+iterations. Add `--early-stop` to stop early when all three checks pass for the
+configured patience: relative change in the pre-projection masked fidelity, a
+near-zero applied Qwen correction, and stable unknown-region image RMS change.
+Defaults are `--fidelity-tol 0.0001`, `--correction-tol 0.00392`, and
+`--image-tol 0.00392`; adjust them for the image and restoration behavior.
+`--patience` changes the required consecutive count, while `--iterations`
+remains a hard maximum. Each run records per-iteration signals and the final
+stop reason.
 
-The fidelity used for convergence is measured on the DnCNN candidate before
+When `--gt` is provided, it is used only for local evaluation and is never
+included in Qwen's image request. Every run stores per-iteration full-image and
+unknown-region PSNR, MAE, and RMSE in `history.json`, along with temperature,
+edit counts, changed-mask fraction, and timing. `metrics.json` summarizes the
+baseline input and final result, including metric improvements, runtime, and
+known-pixel preservation. Compare `psnr_unknown` (higher is better) and
+`mae_unknown`/`rmse_unknown` (lower is better) across runs using the same input,
+mask, ground truth, model, and iteration count.
+
+The fidelity used for convergence is measured on the configured denoiser
+candidate before
 known pixels are projected back to the observation. Fidelity after projection
 is zero by construction, so comparing only projected iterates would provide no
 useful convergence signal. Image stability is measured over unknown pixels so

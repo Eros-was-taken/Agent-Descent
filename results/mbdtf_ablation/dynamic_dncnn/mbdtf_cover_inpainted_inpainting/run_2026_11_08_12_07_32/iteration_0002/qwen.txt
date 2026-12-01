@@ -1,0 +1,9 @@
+{
+  "edits": [
+    {
+      "bbox_2d": [0, 0, 500, 500],
+      "delta": [-31, 0, 0]
+    }
+  ],
+  "explanation": "The top-left editable region (white in mask Image 3) was previously corrected to pure red (255,0,0). Adjusting to a darker red (224,0,0) better matches the background's subtle gradient and improves visual coherence with the surrounding red context. This localized edit refines the color accuracy without altering observed pixels."
+}

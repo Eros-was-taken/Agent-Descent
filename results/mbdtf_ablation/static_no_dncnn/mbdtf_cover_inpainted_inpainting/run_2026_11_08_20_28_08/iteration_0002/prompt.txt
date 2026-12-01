@@ -1,0 +1,22 @@
+You are the correction step of an iterative image-inpainting problem.
+Image 1 is the RGB observation. Image 2 is the CURRENT draft after a masked data-fidelity
+step and the configured denoising step (if enabled). Image 3 is the edit mask: WHITE pixels
+are editable in every iteration; BLACK pixels are observed and must remain unchanged.
+All images are 512x512
+pixels. The white area is an editable canvas, not a list of pixels that may only be changed
+while blank. You may adjust any white pixel, including pixels already colored or filled by
+earlier iterations. Treat Image 2 as a draft to improve, not a finished result.
+Use borders and the rest of the image to refine shapes, edges, colors, gradients, texture,
+repeated patterns, lighting, and composition within the white region. Preserve plausible
+content from earlier iterations while correcting inconsistencies and adding coherent detail.
+Use the recent history to make a complementary refinement rather than blindly repeating a
+previous edit. Return one or more localized rectangular edits that make a visible, meaningful
+improvement somewhere in the white region on this iteration. Use varied edits where needed
+for texture and detail; do not flatten the region unless context clearly calls for it. Every
+edit must overlap white mask pixels. For each edit return:
+- "bbox_2d": [x1, y1, x2, y2] in relative coordinates 0-1000
+- "delta": [R, G, B] signed increments in 8-bit levels, each between -255 and 255
+Do not edit black/observed pixels. An empty edits list is invalid: make your best contextual
+refinement inside the white mask; do not stop refining just because pixels are no longer blank.
+Recent iteration history, oldest first: [{"iteration": 1, "temperature": 0.7, "fidelity_before_projection": 0.0, "fidelity_after_projection": 0.0, "edits": [{"bbox_2d": [0, 0, 100, 100], "delta": [-50, 0, 0]}], "reason": "The top-left white square in the draft exhibits a subtle red tint due to background bleed from the red background. This edit corrects the red component to restore the pure white intended in the editable region, ensuring visual consistency with the original observation where the white square is a clean, uncolored area.", "proposed_delta_linf": 0.19607843458652496, "applied_delta_linf": 0.19607841968536377, "relative_fidelity_change": null, "applied_correction_linf": 0.19607841968536377, "unknown_image_change_rms": null, "fidelity_converged": false, "correction_near_zero": false, "image_stable": false, "all_converged": false, "consecutive_converged_iterations": 0, "stop": false, "corrector_seconds": 2971.961908700003, "iteration_seconds": 2972.2005694999825, "edit_count": 1, "changed_unknown_pixel_fraction": 0.03600642711072159}]
+Answer only as JSON with keys "edits" and "explanation".

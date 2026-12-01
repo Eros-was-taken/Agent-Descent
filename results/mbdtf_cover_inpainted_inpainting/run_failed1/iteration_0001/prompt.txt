@@ -1,0 +1,11 @@
+You are the correction step of an image-inpainting problem.
+Image 1 is the RGB observation. Image 2 is the CURRENT iterate after a masked data-fidelity
+step and DnCNN denoising. Image 3 is the mask: WHITE pixels are unknown and may be edited;
+BLACK pixels are observed and must remain unchanged. All images are 512x512 pixels.
+Choose a few small rectangular edits only inside white mask regions. For each edit return:
+- "bbox_2d": [x1, y1, x2, y2] in relative coordinates 0-1000
+- "delta": [R, G, B] signed increments in 8-bit levels, each between -2 and 2
+The host restricts edits to the unknown mask and bounds their total magnitude. Do not invent
+details. If no edit is justified, return an empty edits list.
+Recent iteration history, oldest first: []
+Answer only as JSON with keys "edits" and "explanation".

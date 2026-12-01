@@ -1,0 +1,27 @@
+{
+  "task": "masked inpainting",
+  "iterations_requested": 3,
+  "alpha": 1.0,
+  "max_delta": 1.0,
+  "mask": "white/1 = unknown; black/0 = observed; grayscale threshold = 128",
+  "fidelity": "0.5 * sum((known_mask * (x - observation))**2)",
+  "fidelity_for_stopping": "denoiser candidate before exact known-pixel projection",
+  "corrector": "qwen3-vl:8b",
+  "denoiser": "none",
+  "dynamic_temperature": true,
+  "static_temperature": null,
+  "temperature_mode": "dynamic",
+  "temperature_range": [
+    0.9,
+    0.2
+  ],
+  "weights_file": null,
+  "weights_sha256": null,
+  "stop": {
+    "fidelity_relative_tolerance": 0.0001,
+    "applied_correction_tolerance": 0.00392156862745098,
+    "unknown_image_rms_tolerance": 0.00392156862745098,
+    "patience": 2,
+    "early_stopping_enabled": false
+  }
+}

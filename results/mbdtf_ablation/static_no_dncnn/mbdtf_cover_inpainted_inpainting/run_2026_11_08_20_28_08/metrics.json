@@ -1,0 +1,44 @@
+{
+  "iterations_completed": 3,
+  "runtime_seconds": 6597.247905800003,
+  "corrector_runtime_seconds": 6596.423954599944,
+  "edit_count": 3,
+  "unknown_pixel_count": 27384,
+  "unknown_pixel_fraction": 0.104461669921875,
+  "known_region_max_abs_error": 0.0,
+  "changed_unknown_pixel_fraction": 0.034691790826760154,
+  "ground_truth_used_for_evaluation_only": true,
+  "stop_reason": "maximum iterations reached",
+  "baseline_observation": {
+    "full": {
+      "psnr_db": 13.511478814663029,
+      "mae": 0.0612198913993988,
+      "rmse": 0.2110697808719283
+    },
+    "unknown": {
+      "psnr_db": 3.701048456444621,
+      "mae": 0.5860512420027753,
+      "rmse": 0.6530517193168469
+    }
+  },
+  "final_result": {
+    "full": {
+      "psnr_db": 13.545495934170962,
+      "mae": 0.060775471714644404,
+      "rmse": 0.21024477101452108
+    },
+    "unknown": {
+      "psnr_db": 3.7350655759525524,
+      "mae": 0.5817968615674752,
+      "rmse": 0.6504991317147398
+    }
+  },
+  "improvement": {
+    "psnr_full_db": 0.03401711950793285,
+    "psnr_unknown_db": 0.034017119507931515,
+    "mae_full": 0.00044441968475439353,
+    "mae_unknown": 0.00425438043530002,
+    "rmse_full": 0.0008250098574072162,
+    "rmse_unknown": 0.0025525876021070815
+  }
+}
