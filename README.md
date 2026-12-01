@@ -166,7 +166,7 @@ python pgd_codex.py --iterations 10 --model gpt-5.6-sol --reasoning-effort mediu
 ```
 
 Omitted options inherit your Codex configuration. The selected model must be
-available to your account, accept images, and support the requested effort.
+available to your account, accept images, and support the requested effort
 The script forwards effort as `--config model_reasoning_effort="medium"`, using
 the documented [CLI configuration overrides](https://learn.chatgpt.com/docs/config-file/config-advanced#one-off-overrides-from-the-cli).
 
